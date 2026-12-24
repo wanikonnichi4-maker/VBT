@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VBT">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACB0lEQVR4nO3dsW0CMRiAUUCMAKKgoyDKEmyRKdmGJgoFC7BEFsgXRUR3GOm9+ixb1qe/9C03u/0CfrJ69gEYlzhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJg7Sef8vbefv3jw8f9+lOMoKRb8PkIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImD9K+nJq9fn48su5wm3+KFTH8bx7f3B1YtTA5+IQ6SOEjiIImDJA6SOEjiIImDJA6SOEjiIC03u/3MW478V7P5jXwbJgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHKQnPDXJqzA5SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYP0DUJSGHANxJTdAAAAAElFTkSuQmCC">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACB0lEQVR4nO3dsW0CMRiAUUCMAKKgoyDKEmyRKdmGJgoFC7BEFsgXRUR3GOm9+ixb1qe/9C03u/0CfrJ69gEYlzhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJg7Sef8vbefv3jw8f9+lOMoKRb8PkIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImD9K+nJq9fn48su5wm3+KFTH8bx7f3B1YtTA5+IQ6SOEjiIImDJA6SOEjiIImDJA6SOEjiIC03u/3MW478V7P5jXwbJgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHKQnPDXJqzA5SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYP0DUJSGHANxJTdAAAAAElFTkSuQmCC">
+<title>VBT バー速度計</title>
+<meta name="claude:search" content="バーベル挙上の動画を撮影または読み込み、プレートを追跡して挙上速度を測るVBT(速度ベーストレーニング)アプリ。レップごとの平均速度、最大速度、可動域、速度低下率と速度グラフを表示する。">
+<style>
+:root{--bg:#eef0f2;--fg:#15181d;--sub:#5b636e;--line:#c9ced5;--card:#fff;--hi:#1f5fd0;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14171b;--fg:#eef0f2;--sub:#9aa3ae;--line:#353b44;--card:#1d2127;--hi:#f2c230;--on:#15181d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14171b;--fg:#eef0f2;--sub:#9aa3ae;--line:#353b44;--card:#1d2127;--hi:#f2c230;--on:#15181d}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}table{font-size:13px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px}
+h1{font-size:22px;margin:0 0 8px}
+p{margin:8px 0;color:var(--sub)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+button,.btn,select,input[type=number]{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.main{background:var(--hi);color:var(--on);border-color:var(--hi);font-weight:700}
+.btn{flex:1;text-align:center}
+.btn input{position:absolute;opacity:0;width:1px;height:1px}
+.btn:focus-within{outline:2px solid var(--hi)}
+button:disabled{opacity:.4}
+canvas{display:block;width:100%;border-radius:8px}
+#view{background:#000;touch-action:manipulation}
+input[type=range]{width:100%}
+input[type=number]{width:90px}
+#v{position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;bottom:0}
+.big{font-size:56px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:6px 2px;border-bottom:1px solid var(--line);text-align:right}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>VBT バー速度計</h1>
+<p>スマホを固定し、バーが常に映るようにしてください。追跡するのはバーの端(真横)か、バーに貼った色テープがおすすめです。</p>
+<div class="row"><label>種目 <select id="ex"><option>スクワット</option><option>ベンチプレス</option><option>ナローベンチプレス</option><option>デッドリフト</option><option>オーバーヘッドプレス</option><option>ベントオーバーロウ</option><option>その他</option></select></label></div>
+<div class="row" role="radiogroup" aria-label="ギア"><label><input type="radio" name="g" value="生" checked>生</label><label><input type="radio" name="g" value="スリショ">スリショ</label><label><input type="radio" name="g" value="エルボーラップ">エルボーラップ</label></div>
+<div class="row"><button id="cam" class="main">リアルタイム計測(カメラ)</button></div>
+<div class="row">
+<label class="btn">録画する<input type="file" accept="video/*" capture="environment" class="file"></label>
+<label class="btn">動画を選ぶ<input type="file" accept="video/*" class="file"></label>
+</div>
+<video id="v" muted playsinline preload="auto"></video>
+<section id="work" hidden>
+<p id="msg" role="status"></p>
+<canvas id="view"></canvas>
+<input type="range" id="seek" min="0" step="0.033" value="0" aria-label="開始位置">
+<div class="row">
+<label>重量(kg) <input type="number" id="kg" min="0" step="0.5" inputmode="decimal"></label>
+<label>プレート直径(cm) <input type="number" id="dia" value="45" min="5" max="250"></label>
+<label>撮影 <select id="slow"><option value="1">通常</option><option value="4">スロー120fps</option><option value="8">スロー240fps</option></select></label>
+</div>
+<p>基準はプレートの上端と下端。3点目は追跡するバーの端(プレート中心)です。</p>
+<div class="row"><label>セット終了の目安(速度低下) <select id="vl"><option value="10">10%</option><option value="20" selected>20%</option><option value="30">30%</option><option value="0">なし</option></select></label><label><input type="checkbox" id="voice" checked> 音声で読み上げ(カメラ計測)</label></div>
+<div class="row"><button id="live" class="main" hidden disabled>録画スタート</button><button id="dl" hidden>録画を保存</button></div>
+<div class="row"><button id="bk">◀ コマ戻し</button><button id="fw">コマ送り ▶</button><button id="man">手動で測る</button></div>
+<div class="row"><button id="redo">点を打ち直す</button><button id="go" class="main" disabled>速度を計測</button></div>
+</section>
+<section id="res" hidden>
+<p>このセットの挙上ベスト(平均 m/s)</p>
+<div class="big" id="best"></div>
+<p id="sum"></p>
+<h2>挙げる時</h2>
+<table><thead><tr><th>レップ</th><th>平均</th><th>最大</th><th>可動域</th><th>低下率</th></tr></thead><tbody id="tb"></tbody></table>
+<h2>下ろす時</h2>
+<table><thead><tr><th>回</th><th>平均</th><th>最大</th><th>可動域</th></tr></thead><tbody id="td"></tbody></table>
+<h2>バー軌道</h2><p>青は下降、白い点線は真下の基準線です。挙上は緑が速い、赤は失速。白丸はスティッキングポイントです。</p><canvas id="path"></canvas><p id="pi"></p>
+<p id="cmsg"></p><div id="cmp" hidden><h2>ベストと比較</h2><div class="row" style="flex-wrap:nowrap"><div style="flex:1">今回<video id="a" muted playsinline style="width:100%"></video></div><div style="flex:1">過去ベスト<video id="b" muted playsinline style="width:100%"></video></div></div><button id="sync" class="main">ボトムを揃えて再生</button></div>
+<p>上下方向の速度(上が挙上)</p>
+<canvas id="chart" width="700" height="300"></canvas>
+</section>
+<section>
+<h2>今日の調子</h2><label>現在の1RM(kg) <input type="number" id="orm" step="0.5" inputmode="decimal"></label><p id="cond"></p>
+<h2>今日の推定1RM</h2><div class="big" id="rm">–</div><p id="ri"></p><label>1RM時の速度(m/s) <input type="number" id="mvt" step="0.01" value="0.3"></label>
+<h2 id="rh">重量別ベスト(m/s)</h2>
+<table><thead><tr><th>重量</th><th>挙上 平均</th><th>挙上 最大</th><th>下降 平均</th><th>下降 最大</th><th></th></tr></thead><tbody id="rec"></tbody></table>
+<p id="note">重量を入力して計測すると記録されます。</p>
+</section>
+<section><h2>クラスターセット</h2><label><input type="checkbox" id="clon"> 計測を1ブロックとして追加</label><table><thead><tr><th>ブロック</th><th>速度(m/s)</th><th>内VL</th><th>間VL</th></tr></thead><tbody id="cl"></tbody></table><div class="row"><button id="clundo">直前を取消</button><button id="clnew">新しいセット</button></div></section>
+<section><h2>過去のセット</h2><table><thead><tr><th>日時</th><th>重量</th><th>回数</th><th>ベスト</th><th>低下率</th><th></th></tr></thead><tbody id="hist"></tbody></table></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),v=$('#v'),c=$('#view'),x=c.getContext('2d',{willReadFrequently:true});
+let pts=[],busy=false,url,job=0;
+const say=t=>$('#msg').textContent=t;
+const guide=()=>say(['①プレートの上端をタップ','②プレートの下端をタップ','③バー端の黄色いカラーか色テープをタップ','準備OK。下のボタンで開始してください'][pts.length]);
+function draw(){x.drawImage(v,0,0,c.width,c.height)}
+function marks(){x.strokeStyle=x.fillStyle='#f2c230';x.lineWidth=2;
+pts.forEach((p,i)=>{x.beginPath();x.arc(p.x,p.y,i<2?4:12,0,7);i<2?x.fill():x.stroke()})}
+function ready(){const n=pts.length<3;$('#go').disabled=n;$('#live').disabled=n&&!rec;guide()}
+function mark(){draw();marks();ready()}
+function seek(t){return new Promise((ok,ng)=>{if(Math.abs(v.currentTime-t)<.001&&v.readyState>1)return ok();
+const to=setTimeout(()=>ng(Error('timeout')),5000);v.addEventListener('seeked',()=>{clearTimeout(to);ok()},{once:true});v.currentTime=t})}
+document.querySelectorAll('.file').forEach(i=>i.onchange=()=>{const f=i.files[0];if(!f)return;file=f;man=null;stopCam();job++;busy=false;
+if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);pts=[];$('#res').hidden=true;$('#work').hidden=false;say('読み込み中…');v.src=url;v.load();i.value=''});
+v.onloadedmetadata=async()=>{if(stream)return;const k=Math.min(1,480/Math.max(v.videoWidth,v.videoHeight));c.width=v.videoWidth*k;c.height=v.videoHeight*k;
+$('#seek').max=v.duration;$('#seek').value=0;try{await v.play();v.pause()}catch(e){}
+try{await seek(.01)}catch(e){}mark();detect()};
+v.onerror=()=>say('この動画は読み込めません。別の動画(MP4など)を選んでください。');
+$('#seek').oninput=async e=>{if(busy)return;if(!man)pts=[];try{await seek(+e.target.value)}catch(_){}man?draw():mark()};
+let man=null;
+const nudge=async n=>{if(busy||stream)return;const t=Math.max(0,Math.min(v.duration,v.currentTime+n/30));$('#seek').value=t;try{await seek(t)}catch(_){}man?draw():mark()};
+$('#bk').onclick=()=>nudge(-1);$('#fw').onclick=()=>nudge(1);
+$('#man').onclick=()=>{if(busy||stream)return;if(pts.length<2)return say('先にプレートの上端と下端をタップしてください。');man=[];say('胸(一番下)から上がり始めるコマに合わせて、バーの端をタップ')};
+c.onclick=e=>{if(man){const b=c.getBoundingClientRect();man.push({y:(e.clientY-b.top)*c.height/b.height,t:v.currentTime});
+if(man.length<2)return say('次に、挙げ切ったコマに合わせて、バーの端をタップ');
+const [a,z]=man;man=null;const slow=+$('#slow').value,sec=(z.t-a.t)/slow,dist=(a.y-z.y)*(+$('#dia').value/100)/Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+return say(sec>0&&dist>0?'手動計測: 平均 '+(dist/sec).toFixed(2)+' m/s('+Math.round(dist*100)+'cm ÷ '+sec.toFixed(2)+'秒、スロー設定 ×'+slow+')。記録には保存しません。':'順番か位置が逆です。「手動で測る」からやり直してください。')}
+if(busy||rec||pts.length>2)return;const r=c.getBoundingClientRect();pts.push({x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height});stream?ready():mark();
+if(pts.length===3&&!stream){draw();const q=pts[2],d=x.getImageData(q.x-20,q.y-20,40,40).data;let n=0;for(let i=0;i<d.length;i+=4){const hi=Math.max(d[i],d[i+1],d[i+2]);if(hi>=90&&hi-Math.min(d[i],d[i+1],d[i+2])>=70)n++}mark();if(n<30)say('注意: この点には色がないため見失いやすいです。スライダーを下ろす直前に合わせ、黄色いカラーをタップし直してください。')}};
+$('#redo').onclick=()=>{if(busy||rec)return;man=null;pts=[];$('#res').hidden=true;stream?ready():mark()};
+function gray(X,Y,m){const ox=Math.max(0,X-m),oy=Math.max(0,Y-m),w=Math.min(c.width-ox,2*m+1),h=Math.min(c.height-oy,2*m+1),d=x.getImageData(ox,oy,w,h).data,a=new Float32Array(w*h);
+for(let i=0;i<a.length;i++)a[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2];return{a,x:ox,y:oy,w,h}}
+function tracker(){
+const dia=+$('#dia').value,px=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+if(!(dia>0)||px<20)return null;
+const mpp=dia/100/px,W=c.width,H=c.height,h=Math.round(Math.max(8,Math.min(20,.06/mpp))),R=Math.round(Math.max(12,Math.min(36,.12/mpp)));
+let p={x:Math.round(pts[2].x),y:Math.round(pts[2].y)},tpl=null;
+const get=(g,X,Y)=>g.a[Math.max(0,Math.min(g.h-1,Y-g.y))*g.w+Math.max(0,Math.min(g.w-1,X-g.x))];
+const hue=(d,i)=>{const r=d[i],g=d[i+1],b=d[i+2],hi=Math.max(r,g,b),q=hi-Math.min(r,g,b);if(q<70||hi<90)return-1;return((hi===r?(g-b)/q:hi===g?2+(b-r)/q:4+(r-g)/q)*60+360)%360};
+const pix=(cx,cy,r,f)=>{const ox=Math.max(0,Math.round(cx)-r),oy=Math.max(0,Math.round(cy)-r),w=Math.min(W-ox,2*r+1),hh=Math.min(H-oy,2*r+1),d=x.getImageData(ox,oy,w,hh).data;for(let j=0;j<hh;j++)for(let i=0;i<w;i++){const u=hue(d,(j*w+i)*4);if(u>=0&&(ox+i-cx)**2+(oy+j-cy)**2<=r*r)f(u,ox+i,oy+j)}};
+const blob=(cx,cy,r,h0)=>{let n=0,X=0,Y=0;pix(cx,cy,r,(u,i,j)=>{if(Math.abs((u-h0+540)%360-180)<=14){n++;X+=i;Y+=j}});return{n,x:X/n,y:Y/n}};
+let col,n0=0;
+const init=()=>{const r=Math.round(h*1.5),bins=Array(36).fill(0);pix(p.x,p.y,r,u=>bins[Math.floor(u/10)]++);const k=bins.indexOf(Math.max(...bins));col=null;if(bins[k]>=20){const a=blob(p.x,p.y,r,k*10+5);if(a.n>=20){col=k*10+5;n0=a.n;p=a}}};
+const T={lost:0,n:0,mpp,step(){T.n++;if(col===undefined)init();
+if(col!==null){let a=blob(p.x,p.y,R,col);if(a.n>n0*.25){const b=blob(a.x,a.y,h,col);p=b.n>n0*.25?b:a}else T.lost++;
+x.strokeStyle='#f2c230';x.lineWidth=2;x.strokeRect(p.x-h,p.y-h,h*2,h*2);T.p={X:p.x,Y:p.y};return-p.y*mpp}
+const g=gray(p.x,p.y,R+h+4);
+if(!tpl){tpl=[];for(let j=-h;j<=h;j+=2)for(let i=-h;i<=h;i+=2)tpl.push([i,j,get(g,p.x+i,p.y+j)])}
+else{let best=1e18,b=p;
+const score=(X,Y)=>{let s=0;for(const [i,j,val] of tpl){s+=Math.abs(get(g,X+i,Y+j)-val);if(s>=best)return}best=s;b={x:X,y:Y}};
+score(p.x,p.y);
+for(let dy=-R;dy<=R;dy+=3)for(let dx=-R;dx<=R;dx+=3)score(p.x+dx,p.y+dy);
+const q=b;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)score(q.x+dx,q.y+dy);
+p=b;if(best/tpl.length>40)T.lost++;
+const f=Y=>tpl.reduce((s,[i,j,val])=>s+Math.abs(get(g,p.x+i,Y+j)-val),0),u=f(p.y-1),w=f(p.y+1),den=u-2*f(p.y)+w;
+T.off=den>0?Math.max(-.5,Math.min(.5,(u-w)/(2*den))):0;
+if(best/tpl.length<15)for(const a of tpl)a[2]=a[2]*.98+get(g,p.x+a[0],p.y+a[1])*.02}
+x.strokeStyle='#f2c230';x.lineWidth=2;x.strokeRect(p.x-h,p.y-h,h*2,h*2);
+T.p={X:p.x,Y:p.y+(T.off||0)};return -T.p.Y*mpp}};return T}
+$('#go').onclick=async()=>{const T=tracker();if(!T)return say('基準の2点が近すぎるか、長さが未入力です。');
+M=T.mpp;curFile=file;busy=true;const id=++job;$('#go').disabled=true;
+const slow=+$('#slow').value,t0=+$('#seek').value,data=[];
+try{
+let U=T;const push=t=>{draw();const y=U.step();data.push({t:t/slow,y,vt:t,...U.p});say('追跡中 '+Math.min(100,Math.round((t-t0)/(v.duration-t0)*100))+'%')};
+let prev=-1;
+if(v.play){await seek(Math.max(t0,.01));let timer,limit,seen=-1,done=false;
+await new Promise(res=>{const ok=()=>{done=true;res()};const f=()=>{if(done)return;if(id!==job||v.ended||v.paused)return ok();if(v.currentTime-prev>=.029){prev=v.currentTime;push(prev)}requestAnimationFrame(f)};
+v.onended=ok;timer=setInterval(()=>{if(data.length===seen)ok();seen=data.length},2000);limit=setTimeout(ok,v.duration*2000+5000);v.playbackRate=1;v.play().catch(ok);requestAnimationFrame(f)});
+clearTimeout(timer);clearTimeout(limit);v.onended=null;v.pause();if(id!==job)return}
+if(prev<v.duration-.2){
+for(let t=prev<0?Math.max(t0,.01):prev+1/15;t<v.duration;t+=1/15){await seek(t);if(id!==job)return;push(t)}}
+analyze(data,U.lost/U.n)
+}catch(e){say('解析が止まりました。動画を短く切るか、もう一度お試しください。')}
+if(id===job){busy=false;$('#go').disabled=false}};
+let stream=null,rec=null,T=null,log=[],clip=null,up=0,seg=null,last={};
+function text(s,X,Y,size){x.font='bold '+size+'px sans-serif';x.lineWidth=4;x.strokeStyle='#000';x.fillStyle='#fff';x.strokeText(s,X,Y);x.fillText(s,X,Y)}
+function frame(now){if(!stream)return;requestAnimationFrame(frame);
+if(v.readyState<2||v.currentTime===up)return;up=v.currentTime;draw();
+if(!rec)return marks();
+const t=now/1000,y=T.step();log.push({t,y,vt:t-t0,...T.p});
+let i=log.length-1;while(i>0&&t-log[i].t<.12)i--;
+const s=t>log[i].t?(y-log[i].y)/(t-log[i].t):0,d=s>.08?1:s<-.08?-1:0;
+if(seg&&d!==seg.d){const rom=(log.at(-2).y-seg.y)*seg.d;if(rom>.12){const m=last[seg.d]=rom/(log.at(-2).t-seg.t);if(seg.d===1)cue(m)}seg=null}
+if(!seg&&d)seg={d,t,y};
+const k=c.width/16;
+text(Math.abs(s).toFixed(2)+' m/s '+(d>0?'↑':d<0?'↓':''),10,k*1.8,k*1.7);
+text('挙上 '+(last[1]?last[1].toFixed(2):'–')+' / 下降 '+(last[-1]?last[-1].toFixed(2):'–'),10,k*3,k*.8);
+text(count+'回'+(stop?'  セット終了':''),10,k*5.4,k*1.2);
+if(T.lost/T.n>.2)text('追跡不安定',10,k*4.2,k*.8)}
+let count=0,top1=0,stop=false;
+function speak(t){if(!$('#voice').checked||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';speechSynthesis.speak(u)}
+function cue(m){if(m>1.3)return;count++;if(!top1)top1=$('#clon').checked&&cur()[0]?cur()[0].v[0]:m;const lim=+$('#vl').value;
+if(lim&&!stop&&(1-m/top1)*100>=lim){stop=true;speak(m.toFixed(2)+'、セット終了')}else speak(m.toFixed(2))}
+function stopCam(){if(rec)rec.stop();rec=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;$('#live').hidden=true;$('#seek').hidden=$('#go').hidden=$('#slow').parentNode.hidden=false}
+$('#cam').onclick=async()=>{job++;busy=false;stopCam();
+try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:640},frameRate:{ideal:60}},audio:false});
+stream=st;pts=[];v.removeAttribute('src');v.srcObject=st;await v.play();
+$('#work').hidden=false;$('#res').hidden=true;$('#live').hidden=false;$('#live').textContent='録画スタート';
+$('#seek').hidden=$('#go').hidden=$('#slow').parentNode.hidden=true;
+const k=Math.min(1,480/Math.max(v.videoWidth,v.videoHeight));c.width=v.videoWidth*k;c.height=v.videoHeight*k;
+ready();requestAnimationFrame(frame)}
+catch(e){$('#work').hidden=false;say('ここではカメラを使えません。Claudeアプリ内では使えないため、SafariやChromeでclaude.aiを開いてください。許可した直後は、もう一度ボタンを押してください。')}};
+$('#live').onclick=()=>{
+if(rec){const d=log,bad=T.lost/T.n;rec.stop();rec=null;$('#live').textContent='録画スタート';pts=[];ready();analyze(d,bad);return}
+T=tracker();if(!T)return say('基準の2点が近すぎるか、長さが未入力です。');
+log=[];count=0;top1=0;stop=false;speak(' ');t0=performance.now()/1000;M=T.mpp;seg=null;last={};clip=null;pend=null;curFile=null;$('#dl').hidden=true;$('#res').hidden=true;
+try{const type=MediaRecorder.isTypeSupported('video/mp4')?'video/mp4':'video/webm',parts=[];
+rec=new MediaRecorder(c.captureStream(30),{mimeType:type});
+rec.ondataavailable=e=>parts.push(e.data);
+rec.onstop=()=>{clip=new Blob(parts,{type});$('#dl').hidden=false;if(pend)compare(clip,...pend)};rec.start()}
+catch(e){rec=null;return say('この端末では録画できません。')}
+$('#live').textContent='停止';say('録画中')};
+let dl=null;window.claude?.use('downloads').then(d=>dl=d);
+$('#dl').onclick=async()=>{if(!dl){const name='vbt.'+(clip.type.includes('mp4')?'mp4':'webm'),file=new File([clip],name,{type:clip.type});
+try{if(navigator.canShare&&navigator.canShare({files:[file]}))return await navigator.share({files:[file]})}catch(e){if(e.name==='AbortError')return}
+const a=document.createElement('a');a.href=URL.createObjectURL(clip);a.download=name;a.click();return}
+try{await dl.save({filename:'vbt.'+(clip.type.includes('mp4')?'mp4':'webm'),data:clip})}catch(e){say('保存できませんでした。')}};
+function analyze(d,bad){
+if(d.length<8)return say('動画が短すぎます。開始位置を前にしてください。');
+const y=d.map((_,i)=>{const a=d.slice(Math.max(0,i-2),i+3);return a.reduce((s,o)=>s+o.y,0)/a.length});
+const vel=d.map((_,i)=>{const a=Math.max(0,i-1),b=Math.min(d.length-1,i+1);return(y[b]-y[a])/(d[b].t-d[a].t)});
+const phases=dir=>{const seg=[];let s=-1;
+for(let i=0;i<=d.length;i++){const on=i<d.length&&vel[i]*dir>.05;
+if(on&&s<0)s=i;
+if(!on&&s>=0){const q=seg.at(-1);
+if(q&&(y[q[1]]-y[q[0]])*dir>.04&&d[s].t-d[q[1]].t<.8&&(y[i-1]-y[s])*dir>Math.max(.06,(y[q[1]]-y[q[0]])*dir*.3)&&y.slice(q[1],s).every(n=>(n-y[q[1]])*dir>-.03))q[1]=i-1;else seg.push([s,i-1]);s=-1}}
+return seg.map(([s,z])=>{const top=Math.max(...y.slice(s,z+1).map(n=>(n-y[s])*dir));let e=s;while(e<z&&(y[e]-y[s])*dir<top*.99)e++;let a=s;while(a<e&&((y[a+1]-y[s])*dir<top*.01||(y[a+1]-y[s])*dir<top*.12&&vel[a+1]*dir<.1))a++;s=a;const rom=(y[e]-y[s])*dir,dt=d[e].t-d[s].t;return{s,e,rom,m:rom/dt,pk:Math.max(...vel.slice(s,e+1).map(n=>n*dir))}}).filter(r=>r.rom>.12&&r.m>0)};
+const reps=phases(1),downs=phases(-1);
+if(reps.length>1){const lo=Math.min(...reps.map(r=>y[r.s])),big=Math.max(...reps.map(r=>r.rom));for(let i=reps.length-1;i>=0;i--)if(y[reps[i].s]-lo>big*.4)reps.splice(i,1)}
+if(reps.some(r=>r.m>1.3))bad=1;
+$('#td').innerHTML=downs.map((r,i)=>`<tr><td>${i+1}</td><td>${r.m.toFixed(2)}</td><td>${r.pk.toFixed(2)}</td><td>${Math.round(r.rom*100)}cm</td></tr>`).join('');
+const kg=+$('#kg').value;
+if(kg>0&&bad<=.2&&(reps.length||downs.length)){const o=recs[key(kg)]||[0,0,0,0];
+[reps.map(r=>r.m),reps.map(r=>r.pk),downs.map(r=>r.m),downs.map(r=>r.pk)].forEach((a,i)=>o[i]=Math.max(o[i],...a));recs[key(kg)]=o;save()}
+const best=Math.max(0,...reps.map(r=>r.m));
+$('#res').hidden=false;$('#best').textContent=reps.length?best.toFixed(2):'–';
+const loss=r=>Math.round((1-r.m/reps[0].m)*100);
+$('#sum').textContent=reps.length?reps.length+'レップ。最終レップの速度低下率 '+loss(reps.at(-1))+'%':'12cm以上の挙上を検出できませんでした。開始位置とタップ位置を確認してください。';
+if(bad>.2)$('#sum').textContent+=' 追跡ずれや設定ミスの疑いがあるため、記録していません。点の位置、プレート直径、スロー設定を確認してください。';
+$('#tb').innerHTML=reps.map((r,i)=>`<tr><td>${i+1}</td><td>${r.m.toFixed(2)}</td><td>${r.pk.toFixed(2)}</td><td>${Math.round(r.rom*100)}cm<br>${(r.rom/r.m).toFixed(1)}秒</td><td>${loss(r)}%</td></tr>`).join('');
+const k=$('#chart').getContext('2d'),m=Math.max(.5,...vel.map(Math.abs)),col=getComputedStyle(document.body);
+k.clearRect(0,0,700,300);k.fillStyle=k.strokeStyle=col.color;k.lineWidth=1;
+k.beginPath();k.moveTo(0,150);k.lineTo(700,150);k.stroke();k.font='22px sans-serif';k.fillText(m.toFixed(1)+' m/s',4,22);
+k.lineWidth=4;k.beginPath();vel.forEach((s,i)=>k.lineTo(i/(vel.length-1)*700,150-s/m*135));k.stroke();
+addBlock(reps,bad);extra(d,vel,reps,bad,kg,downs);
+say(!(kg>0)?'計測が終わりました。重量が未入力のため記録していません。':bad>.2?'追跡が不安定なため、記録していません。':'計測が終わりました。')}
+let recs={};try{recs=JSON.parse(localStorage.getItem('vbt-best'))||{}}catch(e){}
+function save(){try{localStorage.setItem('vbt-best',JSON.stringify(recs))}catch(e){$('#note').textContent='この端末では記録を保存できません。'}show()}
+function key(w){const e=cat();return e?e+'|'+w:''+w}
+function show(){const e=cat();$('#rh').textContent=(e||'種目未指定')+'の重量別ベスト(m/s)';
+$('#rec').innerHTML=Object.keys(recs).filter(k=>(k.includes('|')?k.split('|')[0]:'')===e).map(k=>+k.split('|').pop()).sort((a,b)=>a-b).map(w=>`<tr><td>${w}kg</td>${recs[key(w)].map(n=>`<td>${n?n.toFixed(2):'–'}</td>`).join('')}<td><button data-w="${+w}" aria-label="${+w}kgの記録を削除">×</button></td></tr>`).join('')}
+$('#rec').onclick=e=>{const w=e.target.dataset.w;if(w){delete recs[key(w)];for(const k in logs)if(k.endsWith('|'+cat()+'|'+w))delete logs[k];try{localStorage.setItem('vbt-log',JSON.stringify(logs))}catch(_){}est();save()}};
+if(Object.keys(recs).some(k=>!k.includes('|')))$('#ex').add(new Option('種目未指定(以前の記録)',''));
+$('#ex').onchange=()=>{cond();cl();hist();mvtSet();est();job++;busy=false;$('#res').hidden=true;$('#go').disabled=pts.length<3;show()};
+show();
+
+let M=0,file=null,curFile=null,pend=null,t0=0,ai=null,logs={},bt=[0,0];
+try{logs=JSON.parse(localStorage.getItem('vbt-log'))||{}}catch(e){}
+window.claude?.use('sample').then(a=>ai=a);
+async function detect(){if(!ai)return;const id=++job;say('種目とプレートを自動認識中…');
+try{const img=await new Promise(o=>c.toBlob(o,'image/jpeg',.85));
+const o=await ai.json(`This is a frame of a barbell lift (${c.width}x${c.height}px). Reply only JSON: {"exercise":one of ${JSON.stringify([...$('#ex').options].map(o=>o.value).filter(Boolean))},"plate_cm":diameter of the largest plate (45 if a standard full-size plate),"top":[x,y],"bottom":[x,y]} where top and bottom are the top and bottom edges of that plate as fractions 0-1 of width and height. If no plate is visible use null for top and bottom.`,{images:[img]});
+if(id!==job||busy||pts.length)return;
+$('#ex').value=o.exercise;$('#ex').onchange();if(o.plate_cm>0)$('#dia').value=o.plate_cm;
+if(o.top&&o.bottom){pts=[o.top,o.bottom].map(a=>({x:a[0]*c.width,y:a[1]*c.height}));pts.push({x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2});mark();say('AIの推定です: '+o.exercise+'。点がずれていたら打ち直し、重量を確認して計測してください。')}else guide()}
+catch(e){if(id===job)say('自動認識できませんでした。手動で3点をタップしてください。')}}
+const MVT={'スクワット':.3,'ベンチプレス':.17,'ナローベンチプレス':.17,'デッドリフト':.15,'オーバーヘッドプレス':.19};
+function mvtSet(){const e=$('#ex').value;let v;try{v=localStorage.getItem('mvt'+e)}catch(_){}$('#mvt').value=v||MVT[e]||.2}
+$('#mvt').onchange=()=>{try{localStorage.setItem('mvt'+$('#ex').value,$('#mvt').value)}catch(_){}if(!$('#mvt').value)mvtSet();est()};
+const today=()=>new Date().toLocaleDateString('sv');
+function est(){const days={};for(const k in logs){const [d,e,w]=k.split('|');if(e===cat())(days[d]=days[d]||[]).push([+w,logs[k]])}
+let n=0,q=0;const avg=(a,i)=>a.reduce((s,p)=>s+p[i],0)/a.length;
+for(const a of Object.values(days)){const w=avg(a,0),v=avg(a,1);a.forEach(p=>{n+=(p[0]-w)*(p[1]-v);q+=(p[0]-w)**2})}
+const a=days[today()],sl=n/q,m=+$('#mvt').value;
+if(!a||!(sl<0)){$('#rm').textContent='–';$('#ri').textContent='同じ日に2種類以上の重量を計測した記録と、今日の記録が必要です。';return}
+const b=avg(a,1)-sl*avg(a,0),rm=(m-b)/sl;
+if(rm>Math.max(...a.map(p=>p[0]))*1.4){$('#rm').textContent='–';$('#ri').textContent='データが足りず、推定できません。今日の重量を、軽め(1RMの50%前後)と重め(80%以上)の両方で計測してください。おかしい記録は下の「×」で削除してください。';return}
+$('#rm').textContent=rm.toFixed(1)+'kg';
+$('#ri').textContent='傾き '+(sl*10).toFixed(3)+' m/s(10kgあたり)。今日の'+a.length+'重量から推定。軽い重量だけだと誤差が大きくなります。'}
+function extra(d,vel,reps,bad,kg,downs){const k=$('#path'),g=k.getContext('2d');k.width=c.width;k.height=c.height;g.drawImage(c,0,0);g.lineWidth=4;g.lineCap='round';
+let info='挙上を検出できませんでした。';
+for(const r of reps)for(let i=r.s+1;i<=r.e;i++){g.strokeStyle=`hsl(${120*Math.max(0,Math.min(1,vel[i]/r.pk))},90%,50%)`;g.beginPath();g.moveTo(d[i-1].X,d[i-1].Y);g.lineTo(d[i].X,d[i].Y);g.stroke()}
+if(reps.length){const r=reps.at(-1),a=d.slice(r.s,r.e+1),xs=a.map(o=>o.X);let pi=r.s;for(let i=r.s;i<=r.e;i++)if(vel[i]>vel[pi])pi=i;
+let lo=null;const top=d[r.s].Y-(d[r.s].Y-d[r.e].Y)*.85;for(let i=pi+1;i<r.e&&d[i].Y>top;i++)if(lo===null||vel[i]<vel[lo])lo=i;
+info='最終レップ: 水平のブレ '+((Math.max(...xs)-Math.min(...xs))*M*100).toFixed(1)+'cm。';
+if(lo!==null&&vel[lo]<r.pk*.8){g.fillStyle='#fff';g.beginPath();g.arc(d[lo].X,d[lo].Y,7,0,7);g.fill();info+='失速はボトムから'+Math.round((d[r.s].Y-d[lo].Y)*M*100)+'cmの位置です。'}else info+='はっきりした失速はありません。'}
+const wide=r=>{const xs=d.slice(r.s,r.e+1).map(o=>o.X);return((Math.max(...xs)-Math.min(...xs))*M*100).toFixed(1)};
+g.lineWidth=3;g.strokeStyle='#3ea6ff';for(const r of downs){g.beginPath();d.slice(r.s,r.e+1).forEach(o=>g.lineTo(o.X,o.Y));g.stroke()}
+if(downs.length){g.setLineDash([6,6]);g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(d[downs[0].s].X,0);g.lineTo(d[downs[0].s].X,k.height);g.stroke();g.setLineDash([])}
+$('#pi').textContent=info;
+$('#pi').textContent+=' 横のずれ幅 下降: '+(downs.map((r,i)=>(i+1)+'回目 '+wide(r)+'cm').join('、')||'検出なし')+' / 挙上: '+(reps.map((r,i)=>(i+1)+'回目 '+wide(r)+'cm').join('、')||'検出なし');$('#cmp').hidden=true;$('#cmsg').textContent=kg>0?'':'比較するには重量を入力して計測してください。';
+if(!reps.length||bad>.2||!(kg>0))return;
+const best=reps.reduce((a,b)=>b.m>a.m?b:a),ex=cat(),lk=today()+'|'+ex+'|'+kg;
+logs[lk]=Math.max(logs[lk]||0,best.m);lastM={c:ex,kg,v:best.m};cond();try{localStorage.setItem('vbt-log',JSON.stringify(logs))}catch(e){}est();
+sets.unshift({t:Date.now(),ex,kg,n:reps.length,m:best.m,loss:Math.round((1-reps.at(-1).m/reps[0].m)*100)});keep();
+const args=[d[best.s].vt,best.m,ex+'|'+kg];if(curFile)compare(curFile,...args);else pend=args}
+const idb=()=>new Promise((o,n)=>{const q=indexedDB.open('vbt',1);q.onupgradeneeded=()=>q.result.createObjectStore('v');q.onsuccess=()=>o(q.result);q.onerror=n});
+const req=q=>new Promise((o,n)=>{q.onsuccess=()=>o(q.result);q.onerror=n});
+async function compare(blob,bottom,m,k){try{const db=await idb(),st=()=>db.transaction('v','readwrite').objectStore('v');let old=await req(st().get(k));
+if(old){try{const raw=old.data||await old.blob.arrayBuffer();if(!raw.byteLength)throw 0;old.blob=new Blob([raw],{type:old.type||old.blob.type||'video/mp4'})}catch(e){old=null}}
+const data=await blob.arrayBuffer();
+$('#b').onerror=async()=>{$('#cmp').hidden=true;$('#cmsg').textContent='過去ベストの動画を読み出せないため削除しました。もう一度計測すると保存し直します。';try{await req(st().delete(k))}catch(e){}};
+if(old){for(const [id,b] of [['#a',blob],['#b',old.blob]]){URL.revokeObjectURL($(id).src);$(id).src=URL.createObjectURL(b)+'#t=0.1'}bt=[bottom,old.bottom];$('#cmp').hidden=false}else $('#cmsg').textContent='比べる過去ベストがまだないので、今回を保存しました。次に同じ種目・ギア・重量を計測すると並べて再生できます。';
+if(!old||m>old.m)await req(st().put({data,type:blob.type,bottom,m},k))}catch(e){say('比較用の動画を保存できませんでした。')}}
+$('#sync').onclick=async()=>{const vs=[$('#a'),$('#b')],pre=Math.max(0,Math.min(1.5,...bt));
+const wait=(e,n)=>new Promise(o=>{e.addEventListener(n,o,{once:true});setTimeout(o,2000)});
+await Promise.all(vs.map(async e=>{e.muted=true;const p=e.play();if(p)await p.catch(()=>{});e.pause();if(e.readyState<1)await wait(e,'loadedmetadata')}));
+await Promise.all(vs.map((e,i)=>{const s=wait(e,'seeked');e.currentTime=Math.max(0,bt[i]-pre);return s}));
+vs.forEach(e=>e.play().catch(()=>say('再生できませんでした。')))};
+let sets=[];try{sets=JSON.parse(localStorage.getItem('vbt-hist'))||[]}catch(e){}
+function keep(){try{localStorage.setItem('vbt-hist',JSON.stringify(sets))}catch(e){say('履歴を保存できませんでした。')}hist()}
+function hist(){$('#hist').innerHTML=sets.filter(o=>o.ex===cat()).map(o=>`<tr><td>${new Date(o.t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</td><td>${+o.kg}kg</td><td>${+o.n}</td><td>${o.m.toFixed(2)}</td><td>${+o.loss}%</td><td><button data-t="${+o.t}" aria-label="このセットを削除">×</button></td></tr>`).join('')}
+$('#hist').onclick=e=>{const t=e.target.dataset.t;if(t){sets=sets.filter(o=>o.t!=t);keep()}};
+function cat(){const e=$('#ex').value,g=$('[name=g]:checked').value;return e&&g!=='生'?e+'['+g+']':e}
+let blocks=[];try{blocks=JSON.parse(localStorage.getItem('vbt-cl'))||[]}catch(e){}
+function cur(){return blocks.filter(b=>b.c===cat())}
+function cl(){const a=cur(),mean=b=>b.v.reduce((s,n)=>s+n,0)/b.v.length,pct=(n,base)=>Math.round((1-n/base)*100)+'%';
+$('#cl').innerHTML=a.map((b,i)=>`<tr><td>${i+1}</td><td>${b.v.map(n=>(+n).toFixed(2)).join(' ')}</td><td>${pct(b.v.at(-1),b.v[0])}</td><td>${pct(mean(b),mean(a[0]))}</td></tr>`).join('')}
+function saveCl(){try{localStorage.setItem('vbt-cl',JSON.stringify(blocks))}catch(e){}cl()}
+function addBlock(reps,bad){if($('#clon').checked&&bad<=.2&&reps.length){blocks.push({c:cat(),v:reps.map(r=>r.m)});saveCl()}}
+$('#clundo').onclick=()=>{const b=cur().at(-1);if(b){blocks.splice(blocks.lastIndexOf(b),1);saveCl()}};
+$('#clnew').onclick=()=>{blocks=blocks.filter(b=>b.c!==cat());saveCl()};
+document.querySelectorAll('[name=g]').forEach(i=>i.onchange=()=>$('#ex').onchange());
+let lastM=null;
+function cond(){const last=lastM;const c=cat(),o=$('#orm');let s;try{s=localStorage.getItem('orm'+c)}catch(e){}if(document.activeElement!==o)o.value=s||'';
+const say2=t=>$('#cond').textContent=t,rm=+o.value,e=$('#ex').value;
+if(!last||last.c!==c)return say2('重量を入れて計測すると判定します。');
+const past=Object.entries(logs).filter(([k])=>{const [d,x_,w]=k.split('|');return d!==today()&&x_===c&&+w===last.kg}).map(a=>a[1]);
+let exp,src;if(past.length){exp=past.reduce((a,b)=>a+b,0)/past.length;src='過去の同じ重量の平均'}else{const pct=last.kg/rm*100,k={'スクワット':.0171,'ベンチプレス':.0153,'ナローベンチプレス':.0153,'デッドリフト':.0155,'オーバーヘッドプレス':.0165}[e];if(!(rm>0))return say2('現在の1RMを入力してください。');if(!k||pct<40||pct>100)return say2('この種目・重量は一般的な目安がありません。1RMの40%以上で測るか、別の日の記録をためてください。');exp=+$('#mvt').value+(100-pct)*k;src='一般的な目安(個人差が大きい)'}
+const d=last.v-exp,head=last.kg+'kg: 今日 '+last.v.toFixed(2)+' / 基準 '+exp.toFixed(2)+'m/s('+src+')。';
+if(Math.abs(d)>exp*.3)return say2(head+'差が大きすぎるので判定しません。計測のずれか、全力で挙げていない可能性があります。');
+say2(head+(d>.05?'好調です。':d>=-.05?'いつも通りです。':d>=-.1?'やや不調です。重量を5%ほど下げるのが目安です。':'不調です。重量を10%ほど下げるのが目安です。'))}
+$('#orm').oninput=()=>{try{localStorage.setItem('orm'+cat(),$('#orm').value)}catch(e){}cond()};
+mvtSet();est();hist();cl();cond();
+</script></body></html>
